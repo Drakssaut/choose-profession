@@ -1,0 +1,544 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вузы СПб | Таблицы поступления</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Дополнительные стили для страницы с таблицами */
+        .universities-page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #4361ee, #06d6a0);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #4361ee;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-link:hover {
+            background: linear-gradient(90deg, #4361ee, #06d6a0);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .university-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .university-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .university-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(6, 214, 160, 0.1));
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+
+        .university-title h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: #2b2d42;
+        }
+
+        .university-title a {
+            color: #4361ee;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-left: auto;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .university-title a:hover {
+            background: linear-gradient(90deg, #4361ee, #06d6a0);
+            color: white;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: linear-gradient(135deg, #4361ee, #06d6a0);
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #2b2d42;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f8f9fa;
+        }
+
+        .specialty-badge {
+            background: rgba(67, 97, 238, 0.1);
+            color: #4361ee;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .score-high {
+            color: #06d6a0;
+            font-weight: 700;
+        }
+
+        .score-medium {
+            color: #4361ee;
+            font-weight: 600;
+        }
+
+        .exam-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .exam-item {
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .university-title {
+                flex-wrap: wrap;
+            }
+            
+            .university-title a {
+                margin-left: 0;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container universities-page">
+        <a href="index.html" class="back-link">← На главную</a>
+
+        <div class="page-header">
+            <h1>Вузы Санкт-Петербурга</h1>
+            <p>Информация о направлениях подготовки, проходных баллах и экзаменах</p>
+        </div>
+
+        <!-- Университет ИТМО -->
+        <section class="university-section">
+            <div class="university-title">
+                <span class="university-icon">🏛️</span>
+                <h2>Университет ИТМО</h2>
+                <a href="https://itmo.ru" target="_blank">Официальный сайт →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Специальность</th>
+                            <th>Кафедра</th>
+                            <th>Приём (бюджет)</th>
+                            <th>Поступление</th>
+                            <th>Экзамены</th>
+                            <th>Проходной балл 2024</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="specialty-badge">Прикладная информатика</span></td>
+                            <td>Информационных систем</td>
+                            <td>85</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">275</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Информационные системы и технологии</span></td>
+                            <td>Информационных технологий</td>
+                            <td>70</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Физика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">268</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Информационная безопасность</span></td>
+                            <td>Безопасности информации</td>
+                            <td>45</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">259</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Политех Петра Великого -->
+        <section class="university-section">
+            <div class="university-title">
+                <span class="university-icon">⚙️</span>
+                <h2>СПбПУ Петра Великого (Политех)</h2>
+                <a href="https://spbstu.ru" target="_blank">Официальный сайт →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Специальность</th>
+                            <th>Кафедра</th>
+                            <th>Приём (бюджет)</th>
+                            <th>Поступление</th>
+                            <th>Экзамены</th>
+                            <th>Проходной балл 2024</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="specialty-badge">Информатика и вычислительная техника</span></td>
+                            <td>Вычислительной техники</td>
+                            <td>120</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">256</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Информационные системы и технологии</span></td>
+                            <td>Информационных технологий</td>
+                            <td>95</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Физика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">248</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Прикладной искусственный интеллект</span></td>
+                            <td>Искусственного интеллекта</td>
+                            <td>60</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">263</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ГУАП -->
+        <section class="university-section">
+            <div class="university-title">
+                <span class="university-icon">🛰️</span>
+                <h2>ГУАП</h2>
+                <a href="https://guap.ru" target="_blank">Официальный сайт →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Специальность</th>
+                            <th>Кафедра</th>
+                            <th>Приём (бюджет)</th>
+                            <th>Поступление</th>
+                            <th>Экзамены</th>
+                            <th>Проходной балл 2024</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="specialty-badge">Информационные системы и технологии</span></td>
+                            <td>Информационных технологий</td>
+                            <td>70</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">225</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Информационная безопасность</span></td>
+                            <td>Безопасности информации</td>
+                            <td>40</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">218</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Прикладная информатика</span></td>
+                            <td>Прикладной информатики</td>
+                            <td>55</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">231</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- СПбГУ -->
+        <section class="university-section">
+            <div class="university-title">
+                <span class="university-icon">📚</span>
+                <h2>СПбГУ</h2>
+                <a href="https://spbu.ru" target="_blank">Официальный сайт →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Специальность</th>
+                            <th>Кафедра</th>
+                            <th>Приём (бюджет)</th>
+                            <th>Поступление</th>
+                            <th>Экзамены</th>
+                            <th>Проходной балл 2024</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="specialty-badge">Прикладная информатика</span></td>
+                            <td>Информационных систем</td>
+                            <td>60</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">267</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Информационные системы и технологии</span></td>
+                            <td>Информационных технологий</td>
+                            <td>50</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Физика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-high">259</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ЛЭТИ -->
+        <section class="university-section">
+            <div class="university-title">
+                <span class="university-icon">⚡</span>
+                <h2>ЛЭТИ</h2>
+                <a href="https://etu.ru" target="_blank">Официальный сайт →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Специальность</th>
+                            <th>Кафедра</th>
+                            <th>Приём (бюджет)</th>
+                            <th>Поступление</th>
+                            <th>Экзамены</th>
+                            <th>Проходной балл 2024</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="specialty-badge">Информационная безопасность</span></td>
+                            <td>Безопасности информации</td>
+                            <td>45</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">243</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Информатика и вычислительная техника</span></td>
+                            <td>Вычислительной техники</td>
+                            <td>80</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Физика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">238</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- СПбГУТ им. Бонч-Бруевича -->
+        <section class="university-section">
+            <div class="university-title">
+                <span class="university-icon">📡</span>
+                <h2>СПбГУТ им. Бонч-Бруевича</h2>
+                <a href="https://sut.ru" target="_blank">Официальный сайт →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Специальность</th>
+                            <th>Кафедра</th>
+                            <th>Приём (бюджет)</th>
+                            <th>Поступление</th>
+                            <th>Экзамены</th>
+                            <th>Проходной балл 2024</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="specialty-badge">Информационные системы и технологии</span></td>
+                            <td>Информационных технологий</td>
+                            <td>65</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">215</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Информационная безопасность</span></td>
+                            <td>Безопасности информации</td>
+                            <td>35</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">208</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="specialty-badge">Прикладная информатика</span></td>
+                            <td>Прикладной информатики</td>
+                            <td>50</td>
+                            <td>Бакалавриат</td>
+                            <td class="exam-list">
+                                <span class="exam-item">Математика</span>
+                                <span class="exam-item">Информатика</span>
+                                <span class="exam-item">Русский язык</span>
+                            </td>
+                            <td><span class="score-medium">211</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
